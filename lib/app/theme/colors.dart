@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class AppColors {
   static const Color primaryBlack = Color(0xFF000000);
@@ -10,21 +11,15 @@ class AppColors {
   static const Color darkProgress = Color(0xFF8A8A8A);
   static const Color lightProgress = Color(0xFFC4C4C4);
 
-  static Color getTextColor(BuildContext context) {
-    return Theme.of(context).brightness == Brightness.dark
-        ? primaryWhite
-        : primaryBlack;
+  static Color get textColor {
+    return Get.isDarkMode ? primaryWhite : primaryBlack;
   }
 
-  static Color getCardColor(BuildContext context) {
-    return Theme.of(context).brightness == Brightness.dark
-        ? darkCard
-        : lightCard;
+  static Color get cardColor {
+    return Get.isDarkMode ? darkCard : lightCard;
   }
 
-  static Color getProgressTrackColor(BuildContext context) {
-    return Theme.of(context).brightness == Brightness.dark
-        ? darkProgress
-        : lightProgress;
+  static Color get progressTrackColor {
+    return Get.isDarkMode ? darkProgress : lightProgress;
   }
 }

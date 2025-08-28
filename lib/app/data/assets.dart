@@ -24,4 +24,18 @@ class BAssets {
     }
     return '$_svgLightPath/$letter.svg';
   }
+
+  static String getFootstepsIcon({bool isDark = false}) {
+    if (isDark) {
+      return '$_svgDarkPath/footsteps.svg';
+    }
+    return '$_svgLightPath/footsteps.svg';
+  }
+
+  static String getKcalIcon({bool isDark = false}) {
+    if (isDark) {
+      return '$_svgDarkPath/kcal.svg';
+    }
+    return '$_svgLightPath/kcal.svg';
+  }
 }

@@ -16,10 +16,10 @@ class SplashView extends GetView<SplashController> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Get.isDarkMode;
-
     return Scaffold(
-      backgroundColor: isDark ? AppColors.primaryBlack : AppColors.primaryWhite,
+      backgroundColor: Get.isDarkMode
+          ? AppColors.primaryBlack
+          : AppColors.primaryWhite,
       body: Center(
         child: Obx(() {
           return Column(
@@ -28,7 +28,7 @@ class SplashView extends GetView<SplashController> {
               Stack(
                 alignment: Alignment.center,
                 children: [
-                  BoozinLogo(isDark: isDark, includeI: false)
+                  BoozinLogo(isDark: Get.isDarkMode, includeI: false)
                       .animate(target: controller.showBoozinText.value ? 1 : 0)
                       .fadeIn(
                         duration: Duration(
@@ -40,7 +40,7 @@ class SplashView extends GetView<SplashController> {
                   Center(
                     child:
                         SvgPicture.asset(
-                              BAssets.getLogoAsset('i', isDark: isDark),
+                              BAssets.getLogoAsset('i', isDark: Get.isDarkMode),
                               width: SplashConstants
                                   .letterDimensions['i']!
                                   .width
@@ -73,7 +73,7 @@ class SplashView extends GetView<SplashController> {
                     style: GoogleFonts.nunito(
                       fontSize: 20.sp,
                       fontWeight: FontWeight.w600,
-                      color: isDark
+                      color: Get.isDarkMode
                           ? AppColors.primaryWhite
                           : AppColors.primaryBlack,
                     ),
