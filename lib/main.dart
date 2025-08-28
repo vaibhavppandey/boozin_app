@@ -9,7 +9,7 @@ import 'app/routes/app_pages.dart';
 void main() {
   runApp(
     ScreenUtilInit(
-      designSize: Size(BDimensions.width, BDimensions.height),
+      designSize: Size(BDimensions.designWidth, BDimensions.designHeight),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (_, child) {
