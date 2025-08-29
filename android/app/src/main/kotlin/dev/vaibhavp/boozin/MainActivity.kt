@@ -1,4 +1,4 @@
-package com.example.boozin_fitness_app
+package dev.vaibhavp.boozin
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

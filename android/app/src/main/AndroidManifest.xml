@@ -1,7 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Health Connect permissions for steps and calories -->
     <uses-permission android:name="android.permission.health.READ_STEPS"/>
-    <uses-permission android:name="android.permission.health.READ_ACTIVE_ENERGY_BURNED"/>
+    <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED"/>
+    
+    <!-- Historical health data access (extends read data beyond 30 days) -->
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_HISTORY"/>
     
     <!-- Activity recognition permission (for fitness data) -->
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
@@ -9,8 +12,10 @@
     <!-- Location permissions (for workout distance) -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-    <uses-permission android:name="android.permission.health.READ_STEPS"/>
-    <uses-permission android:name="android.permission.health.READ_ACTIVE_ENERGY_BURNED"/>
+    
+    <!-- Background health data reading (optional for better data access) -->
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"/>
+    
     <application
         android:label="boozin_fitness_app"
         android:name="${applicationName}"

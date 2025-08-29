@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
+import '../../../data/assets.dart';
+import '../../../theme/text_styles.dart';
 
 class FitnessProgressCard extends StatelessWidget {
   final String title;
-  final String iconPath;
+  final String iconName;
   final String currentValue;
   final String goalValue;
   final double progressPercentage;
@@ -14,7 +15,7 @@ class FitnessProgressCard extends StatelessWidget {
   const FitnessProgressCard({
     super.key,
     required this.title,
-    required this.iconPath,
+    required this.iconName,
     required this.currentValue,
     required this.goalValue,
     required this.progressPercentage,
@@ -27,9 +28,7 @@ class FitnessProgressCard extends StatelessWidget {
       margin: EdgeInsets.symmetric(horizontal: 12.w),
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
-        color: Get.isDarkMode
-            ? const Color(0xFF323232)
-            : const Color(0xFFF0F0F0),
+        color: Get.isDarkMode ? const Color(0xFF323232) : Colors.white,
         borderRadius: BorderRadius.circular(25.r),
         boxShadow: Get.isDarkMode
             ? []
@@ -55,29 +54,15 @@ class FitnessProgressCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(
-                      title,
-                      style: GoogleFonts.montserrat(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w400,
-                        color: Get.isDarkMode ? Colors.white : Colors.black,
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Text(
-                      currentValue,
-                      style: GoogleFonts.nunito(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w600,
-                        color: Get.isDarkMode ? Colors.white : Colors.black,
-                      ),
-                    ),
+                    Text(title, style: AppTextStyles.stepLabel),
+                    10.horizontalSpace,
+                    Text(currentValue, style: AppTextStyles.numberValue),
                   ],
                 ),
 
-                SizedBox(height: 20.h),
-
+                20.verticalSpace,
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -87,9 +72,7 @@ class FitnessProgressCard extends StatelessWidget {
                           width: 230.w,
                           height: 15.h,
                           decoration: BoxDecoration(
-                            color: Get.isDarkMode
-                                ? const Color(0xFF8A8A8A)
-                                : const Color(0xFFC4C4C4),
+                            color: const Color(0xFF8A8A8A),
                             borderRadius: BorderRadius.circular(15.r),
                           ),
                         ),
@@ -104,32 +87,16 @@ class FitnessProgressCard extends StatelessWidget {
                       ],
                     ),
 
-                    SizedBox(height: 10.h),
-
+                    10.verticalSpace,
                     SizedBox(
                       width: 230.w,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            '0',
-                            style: GoogleFonts.nunito(
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w500,
-                              color: Get.isDarkMode
-                                  ? Colors.white
-                                  : Colors.black,
-                            ),
-                          ),
+                          Text('0', style: AppTextStyles.goalText),
                           Text(
                             'Goal: $goalValue',
-                            style: GoogleFonts.nunito(
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w500,
-                              color: Get.isDarkMode
-                                  ? Colors.white
-                                  : Colors.black,
-                            ),
+                            style: AppTextStyles.goalText,
                           ),
                         ],
                       ),
@@ -140,10 +107,17 @@ class FitnessProgressCard extends StatelessWidget {
             ),
           ),
 
-          SizedBox(width: 15.w),
-
+          15.horizontalSpace,
           Center(
-            child: SvgPicture.asset(iconPath, width: 50.w, height: 50.h),
+            child: SvgPicture.asset(
+              BAssets.getAssetPath('$iconName.svg', isDark: Get.isDarkMode),
+              width: 50.w,
+              height: 50.h,
+              colorFilter: ColorFilter.mode(
+                Get.isDarkMode ? Colors.white : Colors.black,
+                BlendMode.srcIn,
+              ),
+            ),
           ),
         ],
       ),

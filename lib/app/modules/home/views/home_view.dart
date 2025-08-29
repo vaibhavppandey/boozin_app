@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:get/get.dart';
 
-import '../../../data/assets.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/fitness_progress_card.dart';
+import '../widgets/empty_state_widget.dart';
+import '../widgets/error_state_widget.dart';
+import '../../../theme/text_styles.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
@@ -13,52 +14,55 @@ class HomeView extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Get.isDarkMode ? const Color(0xFF181818) : Colors.white,
+      backgroundColor: Get.isDarkMode
+          ? const Color(0xFF181818) // Exact Figma dark background
+          : const Color(0xFFFFFFFF), // Pure white for light mode
       appBar: AppBar(
         backgroundColor: Get.isDarkMode
-            ? const Color(0xFF181818)
-            : Colors.white,
+            ? const Color(0xFF181818) // Exact Figma dark background
+            : const Color(0xFFFFFFFF), // Pure white for light mode
         elevation: 0,
         automaticallyImplyLeading: false,
         titleSpacing: 16.w,
         title: Align(
           alignment: Alignment.centerLeft,
-          child: Text(
-            'Hi!',
-            style: GoogleFonts.nunito(
-              fontSize: 32.sp,
-              fontWeight: FontWeight.w700,
-              color: Get.isDarkMode ? Colors.white : Colors.black,
+          child: Text('Hi!', style: AppTextStyles.hiText),
+        ),
+      ),
+      body: controller.obx(
+        (fitnessProgress) => RefreshIndicator(
+          onRefresh: () => controller.refreshData(),
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Center(
+              child: Column(
+                children: [
+                  40.verticalSpace,
+                  FitnessProgressCard(
+                    title: 'Steps:',
+                    iconName: 'footsteps',
+                    currentValue: controller.formattedSteps,
+                    goalValue: '${fitnessProgress!.goals.dailySteps}',
+                    progressPercentage: controller.stepsProgress,
+                  ),
+                  32.verticalSpace,
+                  FitnessProgressCard(
+                    title: 'Calories Burned:',
+                    iconName: 'kcal',
+                    currentValue: controller.formattedCalories,
+                    goalValue: '${fitnessProgress.goals.dailyCalories.toInt()}',
+                    progressPercentage: controller.caloriesProgress,
+                  ),
+                  40.verticalSpace,
+                ],
+              ),
             ),
           ),
         ),
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: 40.h),
-
-            FitnessProgressCard(
-              title: 'Steps:',
-              iconPath: BAssets.getFootstepsIcon(isDark: Get.isDarkMode),
-              currentValue: '13,112',
-              goalValue: '15,000',
-              progressPercentage: 0.85,
-            ),
-
-            SizedBox(height: 32.h),
-
-            FitnessProgressCard(
-              title: 'Calories Burned:',
-              iconPath: BAssets.getKcalIcon(isDark: Get.isDarkMode),
-              currentValue: '500',
-              goalValue: '1000',
-              progressPercentage: 0.5,
-            ),
-
-            SizedBox(height: 40.h),
-          ],
-        ),
+        onLoading: const Center(child: CircularProgressIndicator()),
+        onEmpty: EmptyStateWidget(controller: controller),
+        onError: (error) =>
+            ErrorStateWidget(error: error.toString(), controller: controller),
       ),
     );
   }
