@@ -100,7 +100,12 @@ class HomeController extends GetxController with StateMixin<FitnessProgress> {
     try {
       change(state, status: RxStatus.loading());
 
-      final healthData = await HealthService.fetchTodayData();
+      // Add a minimum loading duration to ensure the spinner completes at least one full rotation
+      final dataFetch = HealthService.fetchTodayData();
+      final minimumLoading = Future.delayed(const Duration(milliseconds: 1000));
+
+      final results = await Future.wait([dataFetch, minimumLoading]);
+      final healthData = results[0] as HealthData;
 
       final fitnessProgress = FitnessProgress(
         data: healthData,

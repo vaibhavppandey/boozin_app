@@ -15,6 +15,7 @@ void main() {
       builder: (_, child) {
         return GetMaterialApp(
           title: "Boozin",
+          debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
           themeMode: ThemeMode.system,

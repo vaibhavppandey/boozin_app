@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 import '../controllers/home_controller.dart';
 import '../widgets/fitness_progress_card.dart';
@@ -58,8 +59,13 @@ class HomeView extends GetView<HomeController> {
               ),
             ),
           ),
+        ).animate().fadeIn(duration: 500.ms, delay: 125.ms),
+        onLoading: Center(
+          child: CircularProgressIndicator().animate(
+            onComplete: (controller) =>
+                Future.delayed(const Duration(milliseconds: 100)),
+          ),
         ),
-        onLoading: const Center(child: CircularProgressIndicator()),
         onEmpty: EmptyStateWidget(controller: controller),
         onError: (error) =>
             ErrorStateWidget(error: error.toString(), controller: controller),
